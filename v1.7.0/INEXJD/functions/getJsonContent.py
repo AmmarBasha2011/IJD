@@ -1,8 +1,11 @@
 import json
 import os
 import time
-import fcntl
-import msvcrt
+
+if os.name == 'nt':
+    import msvcrt  # Windows only
+else:
+    import fcntl  # Unix only
 
 
 def getJsonContent(file_name):

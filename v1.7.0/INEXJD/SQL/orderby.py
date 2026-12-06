@@ -14,14 +14,10 @@ def sort_by_multiple(table_name, sort_keys):
     """
     table_data = getJsonContent(table_name)
     
-    # Sort using tuple of keys (supports multiple fields)
-    sorted_data = sorted(table_data, key=lambda x: tuple(
-        (x.get(key["field"]) if not key.get("reverse") else -x.get(key["field"]) if isinstance(x.get(key["field"]), (int, float)) else x.get(key["field"))
-        for key in sort_keys
-    ))
+    sorted_data = list(table_data)
     
-    # Apply reverse for individual fields (since lambda key doesn't handle reverse per field perfectly)
-    # Alternative approach: sort from last key to first
+    # Sort from the last key to the first. Python's sort is stable, so this
+    # gives a correct multi-field order with a per-field reverse flag.
     for key in reversed(sort_keys):
         sorted_data.sort(key=lambda x: x.get(key["field"]), reverse=key.get("reverse", False))
     

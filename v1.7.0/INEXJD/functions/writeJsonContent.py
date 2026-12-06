@@ -1,8 +1,11 @@
 import json
 import os
 import time
-import fcntl  # For Unix-based systems
-import msvcrt  # For Windows
+
+if os.name == 'nt':
+    import msvcrt  # Windows only
+else:
+    import fcntl  # Unix only
 
 
 def writeJsonContent(data, file_name):
